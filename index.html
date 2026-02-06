@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Préparation EPSO AD/427/26 - Programme Complet</title>
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4361ee">
+    <!-- iOS PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="EPSO Prep">
+    <link rel="apple-touch-icon" href="icon-180.png">
+    <!-- Prevent zoom on iOS inputs -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        :root{
+            --bg:#f0f2f8;--card:#fff;--text:#1a1d2e;--text2:#5a5f7a;
+            --accent:#4361ee;--accent-lt:#e8ecff;
+            --green:#10b981;--green-lt:#ecfdf5;--green-dk:#059669;
+            --blue:#3b82f6;--blue-lt:#eff6ff;
+            --purple:#8b5cf6;--purple-lt:#f5f3ff;
+            --amber:#f59e0b;--amber-lt:#fffbeb;
+            --indigo:#6366f1;--indigo-lt:#eef2ff;
+            --red:#ef4444;--red-lt:#fef2f2;
+            --pink:#ec4899;
+            --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.04);
+            --shadow-lg:0 4px 20px rgba(0,0,0,.08),0 8px 32px rgba(0,0,0,.04);
+            --radius:16px;
+        }
+        body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+        .page{display:none}.page.active{display:block}
+
+        /* HEADER */
+        .home-header{text-align:center;padding:48px 24px 32px;background:linear-gradient(135deg,#4361ee 0%,#7c3aed 50%,#ec4899 100%);color:#fff;position:relative;overflow:hidden}
+        .home-header::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,rgba(255,255,255,.15) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(255,255,255,.1) 0%,transparent 50%)}
+        .home-header>*{position:relative;z-index:1}
+        .home-header h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:8px;letter-spacing:-.5px}
+        .home-header .subtitle{font-size:1.05rem;opacity:.9;margin-bottom:16px}
+        .header-badges{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+        .header-badge{background:rgba(255,255,255,.2);backdrop-filter:blur(10px);padding:6px 16px;border-radius:100px;font-size:.85rem;font-weight:500}
+        .btn-structure{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);color:var(--accent);padding:14px 28px;border-radius:100px;font-size:1rem;font-weight:700;border:none;cursor:pointer;transition:all .2s;box-shadow:0 4px 15px rgba(0,0,0,.15)}
+        .btn-structure:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.2)}
+
+        .container{max-width:1100px;margin:0 auto;padding:24px 16px}
+
+        /* STUDY TIMER */
+        .study-timer{background:linear-gradient(135deg,#10b981,#059669);color:#fff;border-radius:var(--radius);padding:28px;margin-bottom:24px;box-shadow:var(--shadow-lg)}
+        .study-timer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px}
+        .study-timer-head h3{font-size:1.25rem;font-weight:700}
+        .study-timer-head .st-right{text-align:right}
+        .study-timer-head .st-time{font-size:2.2rem;font-weight:800}
+        .study-timer-head .st-pct{font-size:.85rem;opacity:.9}
+        .st-bar-wrap{width:100%;background:rgba(255,255,255,.3);border-radius:100px;height:24px;overflow:hidden;position:relative}
+        .st-bar-fill{height:100%;background:#fff;border-radius:100px;transition:width .5s;display:flex;align-items:center;justify-content:flex-end;padding-right:10px}
+        .st-bar-fill span{color:var(--green-dk);font-weight:700;font-size:.8rem}
+        .st-marks{display:flex;justify-content:space-between;font-size:.7rem;margin-top:6px;opacity:.85}
+        .st-congrats{margin-top:12px;background:rgba(255,255,255,.2);padding:10px 16px;border-radius:10px;text-align:center;font-size:1rem}
+
+        /* PROGRESS */
+        .progress-section{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-bottom:24px}
+        .section-title{font-size:1.25rem;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+        .progress-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+        .progress-card{border-radius:12px;padding:18px;position:relative;overflow:hidden}
+        .progress-card .label{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+        .progress-card .pct{font-size:2rem;font-weight:800;line-height:1.1}
+        .progress-card .detail{font-size:.72rem;opacity:.7;margin-top:3px}
+        .progress-card .level-badge{position:absolute;top:10px;right:10px;font-size:.65rem;font-weight:700;padding:3px 9px;border-radius:100px}
+        .pc-green{background:var(--green-lt);color:#065f46}.pc-green .level-badge{background:#d1fae5}
+        .pc-blue{background:var(--blue-lt);color:#1e40af}.pc-blue .level-badge{background:#dbeafe}
+        .pc-purple{background:var(--purple-lt);color:#5b21b6}.pc-purple .level-badge{background:#ede9fe}
+        .pc-amber{background:var(--amber-lt);color:#92400e}.pc-amber .level-badge{background:#fef3c7}
+        .pc-indigo{background:var(--indigo-lt);color:#3730a3}.pc-indigo .level-badge{background:#e0e7ff}
+
+        /* TEST CARDS */
+        .tests-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:24px}
+        .test-card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:all .25s}
+        .test-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+        .test-card-header{padding:24px;color:#fff}
+        .test-card-header h3{font-size:1.2rem;font-weight:700}
+        .test-card-header .meta{font-size:.8rem;opacity:.85;margin-top:2px}
+        .tc-green .test-card-header{background:linear-gradient(135deg,#10b981,#059669)}
+        .tc-blue .test-card-header{background:linear-gradient(135deg,#3b82f6,#2563eb)}
+        .tc-purple .test-card-header{background:linear-gradient(135deg,#8b5cf6,#7c3aed)}
+        .tc-amber .test-card-header{background:linear-gradient(135deg,#f59e0b,#d97706)}
+        .tc-indigo .test-card-header{background:linear-gradient(135deg,#6366f1,#4f46e5)}
+        .test-card-body{padding:20px}
+        .btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+        .btn-q{padding:12px;border-radius:10px;border:none;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px}
+        .btn-q:hover{transform:scale(1.02)}
+        .btn-q.light{background:#f1f5f9;color:var(--text)}.btn-q.light:hover{background:#e2e8f0}
+        .btn-q.colored{color:#fff}
+        .btn-q.colored.g{background:var(--green)}.btn-q.colored.b{background:var(--blue)}.btn-q.colored.p{background:var(--purple)}.btn-q.colored.a{background:var(--amber)}.btn-q.colored.i{background:var(--indigo)}
+        .test-card-footer{text-align:center;font-size:.75rem;color:var(--text2)}
+
+        /* DAILY GOALS */
+        .daily-goals{background:linear-gradient(135deg,#7c3aed,#ec4899);border-radius:var(--radius);padding:28px;color:#fff;margin-bottom:24px;box-shadow:var(--shadow-lg)}
+        .daily-goals h3{font-size:1.25rem;font-weight:700;margin-bottom:16px}
+        .goals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:16px}
+        .goal-item{background:rgba(255,255,255,.18);backdrop-filter:blur(10px);border-radius:12px;padding:14px;text-align:center}
+        .goal-item .goal-label{font-size:.78rem;opacity:.85}
+        .goal-item .goal-number{font-size:1.8rem;font-weight:800}
+        .goal-item .goal-sub{font-size:.68rem;opacity:.7}
+        .goals-note{background:rgba(255,255,255,.15);padding:12px 16px;border-radius:10px;font-size:.85rem}
+
+        /* TIPS */
+        .tips-box{background:var(--blue-lt);border-left:4px solid var(--blue);border-radius:0 var(--radius) var(--radius) 0;padding:24px}
+        .tips-box h4{font-size:1.1rem;font-weight:700;margin-bottom:12px}
+        .tips-box li{font-size:.88rem;color:var(--text2);margin-bottom:6px;list-style:none}
+        .tips-box li strong{color:var(--text)}
+
+        /* MODAL */
+        .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:1000;justify-content:center;align-items:center;padding:16px}
+        .modal-overlay.open{display:flex}
+        .modal{background:var(--card);border-radius:var(--radius);max-width:900px;width:100%;max-height:85vh;overflow-y:auto;padding:32px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+        .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+        .modal-head h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:800}
+        .btn-close{width:36px;height:36px;border-radius:50%;border:none;background:#f1f5f9;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:background .15s}
+        .btn-close:hover{background:#e2e8f0}
+        .exam-item{padding:20px;border-radius:12px;margin-bottom:12px}
+        .exam-item h3{font-size:1.1rem;font-weight:700;margin-bottom:10px}
+        .exam-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.85rem;margin-bottom:8px}
+        .exam-item p{font-size:.85rem;color:var(--text2)}
+        .ei-green{background:var(--green-lt);border-left:4px solid var(--green)}
+        .ei-blue{background:var(--blue-lt);border-left:4px solid var(--blue)}
+        .ei-purple{background:var(--purple-lt);border-left:4px solid var(--purple)}
+        .ei-amber{background:var(--amber-lt);border-left:4px solid var(--amber)}
+        .ei-red{background:var(--red-lt);border-left:4px solid var(--red)}
+        .ei-indigo{background:var(--indigo-lt);border-left:4px solid var(--indigo)}
+        .important-box{background:var(--blue-lt);border-left:4px solid var(--blue);padding:20px;border-radius:0 12px 12px 0;margin-top:16px}
+        .important-box h4{font-weight:700;margin-bottom:8px}
+        .important-box li{font-size:.85rem;margin-bottom:4px;list-style:none}
+
+        /* TEST PAGE */
+        .test-page{min-height:100vh;background:var(--bg);padding:24px 16px}
+        .test-container{max-width:800px;margin:0 auto}
+        .test-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+        .test-top h2{font-size:1.3rem;font-weight:700}
+        .mode-tag{font-size:.75rem;background:var(--accent-lt);color:var(--accent);padding:4px 12px;border-radius:100px;font-weight:600;display:inline-block;margin-top:4px}
+        .timer-display{font-size:1.1rem;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:6px}
+        .progress-bar{width:100%;height:6px;background:#e2e8f0;border-radius:100px;margin-bottom:24px;overflow:hidden}
+        .progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--purple));border-radius:100px;transition:width .3s}
+        .question-card{background:var(--card);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+        .passage-box{background:#f8fafc;border-left:4px solid var(--accent);padding:20px;border-radius:0 12px 12px 0;margin-bottom:24px;max-height:220px;overflow-y:auto;font-size:.9rem;line-height:1.7;color:var(--text2)}
+        .category-tag{display:inline-block;background:var(--indigo-lt);color:var(--indigo);padding:4px 12px;border-radius:100px;font-size:.78rem;font-weight:600;margin-bottom:16px}
+        .question-text{font-size:1.15rem;font-weight:600;margin-bottom:20px;white-space:pre-line}
+        .option{padding:16px 20px;border:2px solid #e2e8f0;border-radius:12px;margin-bottom:10px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:14px;font-size:.95rem}
+        .option:hover:not(.disabled){border-color:var(--accent);background:var(--accent-lt)}
+        .option.selected{border-color:var(--accent);background:var(--accent-lt)}
+        .option.correct{border-color:var(--green);background:var(--green-lt)}
+        .option.incorrect{border-color:var(--red);background:var(--red-lt)}
+        .option.disabled{cursor:default}
+        .option .dot{width:22px;height:22px;border:2px solid #cbd5e1;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#fff}
+        .option.selected .dot{border-color:var(--accent);background:var(--accent)}
+        .option.correct .dot{border-color:var(--green);background:var(--green)}
+        .option.incorrect .dot{border-color:var(--red);background:var(--red)}
+        .explanation-box{margin-top:24px;padding:20px;border-radius:12px;font-size:.92rem}
+        .explanation-box.success{background:var(--green-lt);border-left:4px solid var(--green)}
+        .explanation-box.fail{background:var(--red-lt);border-left:4px solid var(--red)}
+        .explanation-box h4{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+        .explanation-box .correct-answer{font-weight:600;margin-bottom:6px}
+        .explanation-box .reasoning{color:var(--text2);white-space:pre-line}
+        .test-actions{display:flex;justify-content:space-between;margin-top:24px}
+        .btn{padding:12px 24px;border-radius:12px;border:none;font-size:.92rem;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:8px}
+        .btn:hover{transform:translateY(-1px)}
+        .btn-ghost{background:#f1f5f9;color:var(--text)}.btn-ghost:hover{background:#e2e8f0}
+        .btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:#3451d1}
+        .btn-primary:disabled{background:#cbd5e1;cursor:not-allowed;transform:none}
+        .results-header{text-align:center;margin-bottom:32px}
+        .results-header .emoji{font-size:3.5rem;margin-bottom:12px}
+        .results-header h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:800}
+        .results-header .score{font-size:1.15rem;color:var(--text2);margin-top:4px}
+        .results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+        .result-stat{text-align:center;padding:20px;border-radius:12px}
+        .result-stat .stat-value{font-size:2rem;font-weight:800}
+        .result-stat .stat-label{font-size:.8rem;color:var(--text2);margin-top:2px}
+        .results-actions{display:flex;justify-content:center;gap:12px}
+
+        @media(max-width:640px){
+            .progress-grid{grid-template-columns:1fr 1fr}
+            .tests-grid{grid-template-columns:1fr}
+            .results-grid{grid-template-columns:1fr}
+            .exam-meta{grid-template-columns:1fr}
+            .study-timer-head{flex-direction:column;text-align:center}
+            .study-timer-head .st-right{text-align:center}
+        }
+
+        /* iOS PWA safe areas */
+        @supports(padding: env(safe-area-inset-top)) {
+            .home-header { padding-top: calc(48px + env(safe-area-inset-top)); }
+            .test-page { padding-top: calc(24px + env(safe-area-inset-top)); }
+            body { padding-bottom: env(safe-area-inset-bottom); }
+        }
+
+        /* iOS standalone mode detection */
+        @media(display-mode: standalone) {
+            .install-banner { display: none !important; }
+        }
+
+        /* Smooth touch interactions */
+        .option, .btn-q, .btn, .btn-structure, .test-card {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        /* Prevent text selection on buttons */
+        button, .option { -webkit-user-select: none; user-select: none; }
+
+        /* Smoother scrolling on iOS */
+        .passage-box, .modal { -webkit-overflow-scrolling: touch; }
+
+        /* Install banner for non-installed users */
+        .install-banner {
+            background: linear-gradient(135deg, #4361ee, #7c3aed);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: .88rem;
+            cursor: pointer;
+        }
+        .install-banner .ib-text { flex: 1; }
+        .install-banner .ib-text strong { display: block; font-size: .95rem; margin-bottom: 2px; }
+        .install-banner .ib-close {
+            background: rgba(255,255,255,.2);
+            border: none;
+            color: white;
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: .9rem;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+    <!-- Install Banner for iOS Safari -->
+    <div class="install-banner" id="install-banner" style="display:none">
+        <div class="ib-text">
+            <strong>📲 Installer l'app sur votre iPhone</strong>
+            Appuyez sur <strong>Partager ⬆️</strong> puis <strong>« Sur l'écran d'accueil »</strong>
+        </div>
+        <button class="ib-close" onclick="document.getElementById('install-banner').style.display='none';localStorage.setItem('ib-dismissed','1')">✕</button>
+    </div>
+    <div class="home-header">
+        <h1>🎓 Préparation EPSO AD/427/26</h1>
+        <p class="subtitle">Programme Intensif — 5h par jour jusqu'au 1er août 2026</p>
+        <div class="header-badges">
+            <span class="header-badge" id="badge-days">📅 — jours avant l'examen</span>
+            <span class="header-badge" id="badge-study">🔥 — jours d'étude</span>
+        </div>
+        <button class="btn-structure" onclick="openModal()">📋 Voir la structure complète du concours</button>
+    </div>
+    <div class="container">
+        <!-- Study Timer -->
+        <div class="study-timer">
+            <div class="study-timer-head">
+                <div>
+                    <h3>⏱️ Temps de Révision Aujourd'hui</h3>
+                    <p style="font-size:.85rem;opacity:.9;margin-top:4px">Objectif quotidien : 5 heures</p>
+                </div>
+                <div class="st-right">
+                    <div class="st-time" id="st-time-display">0min 0s</div>
+                    <div class="st-pct" id="st-pct-display">0% de l'objectif</div>
+                </div>
+            </div>
+            <div class="st-bar-wrap">
+                <div class="st-bar-fill" id="st-bar-fill" style="width:0%"><span id="st-bar-label"></span></div>
+            </div>
+            <div class="st-marks"><span>0h</span><span>1h</span><span>2h</span><span>3h</span><span>4h</span><span style="font-weight:700">5h 🎯</span></div>
+            <div class="st-congrats" id="st-congrats" style="display:none">🎉 Objectif atteint ! Excellent travail !</div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-section">
+            <div class="section-title">📊 Vue d'Ensemble de Votre Progression</div>
+            <div class="progress-grid" id="progress-grid"></div>
+        </div>
+
+        <!-- Test Cards -->
+        <div class="tests-grid" id="tests-grid"></div>
+
+        <!-- Daily Goals -->
+        <div class="daily-goals">
+            <h3>🎯 Objectif Quotidien Recommandé</h3>
+            <div class="goals-grid">
+                <div class="goal-item"><div class="goal-label">Verbal</div><div class="goal-number">40</div><div class="goal-sub">questions/jour</div></div>
+                <div class="goal-item"><div class="goal-label">Numérique</div><div class="goal-number">35</div><div class="goal-sub">questions/jour</div></div>
+                <div class="goal-item"><div class="goal-label">Abstrait</div><div class="goal-number">40</div><div class="goal-sub">questions/jour</div></div>
+                <div class="goal-item"><div class="goal-label">UE</div><div class="goal-number">30</div><div class="goal-sub">questions/jour</div></div>
+                <div class="goal-item"><div class="goal-label">Digital</div><div class="goal-number">20</div><div class="goal-sub">questions/jour</div></div>
+            </div>
+            <div class="goals-note">ℹ️ <strong>165 questions/jour ≈ 5 heures de préparation</strong> (incluant révisions et pauses)</div>
+        </div>
+
+        <!-- Tips -->
+        <div class="tips-box">
+            <h4>💡 Conseils de Préparation</h4>
+            <ul>
+                <li>• <strong>Format EPSO authentique</strong> — Questions basées sur les exemples officiels</li>
+                <li>• <strong>Mode Pratique</strong> — Explications détaillées après chaque réponse</li>
+                <li>• <strong>Mode Examen</strong> — Simulation réelle avec chronomètre</li>
+                <li>• <strong>Suivi des progrès</strong> — Statistiques sauvegardées automatiquement</li>
+                <li>• <strong>Questions illimitées</strong> — Générateur intelligent pour une pratique infinie</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- TEST PAGE -->
+<div id="page-test" class="page">
+    <div class="test-page">
+        <div class="test-container">
+            <div id="test-question-area"></div>
+            <div id="test-results-area" style="display:none"></div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-structure" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-head">
+            <h2>📋 Structure du Concours EPSO</h2>
+            <button class="btn-close" onclick="closeModal()">✕</button>
+        </div>
+        <div class="exam-item ei-green">
+            <h3>Raisonnement Verbal</h3>
+            <div class="exam-meta"><div>📝 ~20 questions</div><div>⏱️ 35 minutes</div><div>🎯 35% du score final</div><div>📊 Test de classement</div></div>
+            <p>Évalue votre capacité à comprendre et analyser des textes complexes sur des sujets liés à l'UE.</p>
+        </div>
+        <div class="exam-item ei-blue">
+            <h3>Raisonnement Numérique</h3>
+            <div class="exam-meta"><div>📝 ~10 questions</div><div>⏱️ 20 minutes</div><div>🎯 Éliminatoire (Pass/Fail)</div><div>📊 Seuil minimum</div></div>
+            <p>Teste votre capacité à interpréter des données chiffrées, tableaux et graphiques.</p>
+        </div>
+        <div class="exam-item ei-purple">
+            <h3>Raisonnement Abstrait</h3>
+            <div class="exam-meta"><div>📝 ~10 questions</div><div>⏱️ 20 minutes</div><div>🎯 Éliminatoire (Pass/Fail)</div><div>📊 Seuil minimum</div></div>
+            <p>Évalue votre capacité à identifier des patterns logiques et suites numériques.</p>
+        </div>
+        <div class="exam-item ei-amber">
+            <h3>Connaissances UE</h3>
+            <div class="exam-meta"><div>📝 Variable (QCM)</div><div>⏱️ Variable</div><div>🎯 25% du score</div><div>📊 Classement</div></div>
+            <p>QCM sur les institutions, traités, procédures et politiques de l'UE.</p>
+        </div>
+        <div class="exam-item ei-indigo">
+            <h3>Compétences Numériques</h3>
+            <div class="exam-meta"><div>📝 Variable (QCM)</div><div>⏱️ Variable</div><div>🎯 25% du score</div><div>📊 Classement</div></div>
+            <p>Évalue vos compétences en matière de sécurité, communication numérique, et résolution de problèmes IT.</p>
+        </div>
+        <div class="exam-item ei-red">
+            <h3>Test Écrit (EUFTE)</h3>
+            <div class="exam-meta"><div>📝 1 question de synthèse</div><div>⏱️ 40 minutes</div><div>🎯 Très important</div><div>📊 Document ~500 pages</div></div>
+            <p>Rédaction d'une réponse structurée basée sur un document de référence fourni 7-14 jours avant.</p>
+        </div>
+        <div class="important-box">
+            <h4>💡 Points Importants</h4>
+            <ul>
+                <li>• <strong>Tests éliminatoires</strong> : Vous DEVEZ réussir Numérique et Abstrait</li>
+                <li>• <strong>Verbal = 35% du score</strong> : C'est le test le plus important !</li>
+                <li>• <strong>Connaissances UE + Digital = 50%</strong> : Détermine votre classement</li>
+                <li>• <strong>Test Écrit</strong> : Seulement les meilleurs candidats (~1.5× places) y accèdent</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+// ============================================================
+// QUESTION BANKS
+// ============================================================
+const VERBAL_PASSAGES=[
+{passage:"Le Pacte vert pour l'Europe est une stratégie de croissance visant à transformer l'UE en une société juste et prospère, dotée d'une économie moderne, compétitive et efficace dans l'utilisation des ressources. L'objectif principal est d'atteindre la neutralité climatique d'ici 2050, ce qui signifie que les émissions nettes de gaz à effet de serre devraient être ramenées à zéro. Pour y parvenir, le plan propose une série de mesures dans tous les secteurs de l'économie, notamment les transports, l'énergie, l'agriculture, les bâtiments et les industries. Un élément essentiel du Pacte vert est le mécanisme pour une transition juste, qui vise à garantir que la transition vers une économie neutre en carbone se fasse de manière équitable et inclusive, en soutenant les régions et les secteurs les plus touchés par cette transformation.",questions:[
+{q:"Selon le passage, le mécanisme pour une transition juste vise à :",opts:["Augmenter les émissions de gaz à effet de serre","Garantir une transition équitable vers une économie neutre en carbone","Retarder la neutralité climatique jusqu'en 2060","Concentrer les efforts uniquement sur le secteur des transports"],correct:1,explanation:"Le passage indique que le mécanisme 'vise à garantir que la transition vers une économie neutre en carbone se fasse de manière équitable et inclusive'."},
+{q:"L'objectif de neutralité climatique doit être atteint en :",opts:["2030","2040","2050","2060"],correct:2,explanation:"Le texte précise : 'L'objectif principal est d'atteindre la neutralité climatique d'ici 2050'."}]},
+{passage:"La Commission européenne a présenté le Pacte vert en décembre 2019 comme un plan ambitieux pour une économie moderne. Les investissements nécessaires sont estimés à 260 milliards d'euros par an jusqu'en 2030. La stratégie inclut la rénovation énergétique des bâtiments, représentant 40% de la consommation d'énergie de l'UE, le développement massif des énergies renouvelables, et la promotion de l'économie circulaire pour réduire les déchets. L'objectif intermédiaire contraignant est de réduire les émissions de 55% d'ici 2030 par rapport aux niveaux de 1990.",questions:[
+{q:"Les investissements annuels nécessaires jusqu'en 2030 sont de :",opts:["150 milliards €","200 milliards €","260 milliards €","300 milliards €"],correct:2,explanation:"Le passage mentionne : 'Les investissements nécessaires sont estimés à 260 milliards d'euros par an'."},
+{q:"Quel pourcentage de la consommation d'énergie de l'UE représentent les bâtiments ?",opts:["20%","30%","40%","50%"],correct:2,explanation:"Le texte indique que les bâtiments représentent '40% de la consommation d'énergie de l'UE'."},
+{q:"L'objectif de réduction des émissions pour 2030 est de :",opts:["45% par rapport à 1990","50% par rapport à 1990","55% par rapport à 1990","60% par rapport à 1990"],correct:2,explanation:"Le passage précise : 'réduire les émissions de 55% d'ici 2030 par rapport aux niveaux de 1990'."}]},
+{passage:"La stratégie de l'UE en faveur de la biodiversité à l'horizon 2030 vise à inverser la perte de biodiversité en Europe et dans le monde. L'objectif est de protéger au moins 30% des terres et 30% des mers européennes, dont un tiers sous protection stricte. La stratégie prévoit la plantation de 3 milliards d'arbres supplémentaires d'ici 2030, la restauration de 25 000 kilomètres de rivières à écoulement libre, et la réduction de 50% de l'utilisation des pesticides chimiques. Un budget de 20 milliards d'euros par an sera consacré à la biodiversité.",questions:[
+{q:"Quel pourcentage des terres européennes doit être protégé ?",opts:["20%","25%","30%","35%"],correct:2,explanation:"Le texte indique : 'protéger au moins 30% des terres et 30% des mers européennes'."},
+{q:"Combien d'arbres supplémentaires seront plantés d'ici 2030 ?",opts:["1 milliard","2 milliards","3 milliards","5 milliards"],correct:2,explanation:"Le passage mentionne 'la plantation de 3 milliards d'arbres supplémentaires d'ici 2030'."}]},
+{passage:"Le marché unique numérique vise à éliminer les obstacles réglementaires qui existent encore entre les 27 États membres de l'UE. L'Europe fait face à une fragmentation numérique, avec des régimes nationaux différents qui empêchent les entreprises et les consommateurs de profiter pleinement des opportunités offertes par le numérique. La stratégie repose sur trois piliers fondamentaux : améliorer l'accès aux biens et services numériques, créer un environnement propice au développement des réseaux et services innovants, et maximiser le potentiel de croissance de l'économie numérique. Selon les estimations, un marché unique numérique pleinement fonctionnel pourrait générer jusqu'à 415 milliards d'euros par an.",questions:[
+{q:"La fragmentation numérique en Europe est causée par :",opts:["Le manque d'accès à Internet","Des régimes nationaux différents","Le coût élevé des services numériques","Le manque de compétences numériques"],correct:1,explanation:"Le passage indique que l'Europe 'fait face à une fragmentation numérique, avec des régimes nationaux différents'."},
+{q:"Un marché unique numérique fonctionnel pourrait générer annuellement :",opts:["215 milliards €","315 milliards €","415 milliards €","515 milliards €"],correct:2,explanation:"Le texte précise : 'pourrait générer jusqu'à 415 milliards d'euros par an'."},
+{q:"Combien de piliers fondamentaux comporte la stratégie ?",opts:["Deux","Trois","Quatre","Cinq"],correct:1,explanation:"Le passage mentionne 'trois piliers fondamentaux'."}]},
+{passage:"La Commission européenne a identifié que seuls 7% des PME européennes vendent en ligne à l'étranger. Les barrières principales incluent des règles de TVA excessivement complexes, des restrictions géographiques injustifiées et des coûts de livraison transfrontalière souvent prohibitifs. Le marché unique numérique vise à supprimer ces obstacles en harmonisant les règles, en interdisant le géoblocage injustifié, et en facilitant les paiements transfrontaliers. L'objectif est de créer un véritable marché unique pour 450 millions de consommateurs européens.",questions:[
+{q:"Quel pourcentage de PME européennes vendent en ligne à l'international ?",opts:["5%","7%","10%","15%"],correct:1,explanation:"Le passage indique 'seuls 7% des PME européennes vendent en ligne à l'étranger'."},
+{q:"Le marché unique numérique vise un marché pour combien de consommateurs ?",opts:["350 millions","400 millions","450 millions","500 millions"],correct:2,explanation:"Le texte mentionne '450 millions de consommateurs européens'."}]},
+{passage:"Le Parlement européen est composé de 705 députés élus au suffrage universel direct tous les cinq ans dans les 27 États membres. Les députés ne siègent pas par nationalité mais sont regroupés selon leurs affinités politiques en sept groupes politiques principaux. Le Parlement exerce trois pouvoirs essentiels : le pouvoir législatif partagé avec le Conseil, le pouvoir budgétaire conjoint avec le Conseil, et le pouvoir de contrôle démocratique sur les autres institutions, notamment la Commission. Le Parlement peut censurer la Commission européenne, entraînant la démission collective de tous les commissaires.",questions:[
+{q:"Combien de députés siègent au Parlement européen ?",opts:["650","705","751","800"],correct:1,explanation:"Le passage indique qu'il 'est composé de 705 députés'."},
+{q:"Les députés européens sont regroupés selon :",opts:["Leur nationalité","Leurs affinités politiques","Leur âge","Leur ancienneté"],correct:1,explanation:"Le texte précise : 'regroupés selon leurs affinités politiques'."},
+{q:"Combien de pouvoirs essentiels le Parlement exerce-t-il ?",opts:["Deux","Trois","Quatre","Cinq"],correct:1,explanation:"Le passage mentionne 'trois pouvoirs essentiels'."}]},
+{passage:"La Commission européenne est composée de 27 commissaires, un par État membre, dont le président et les vice-présidents. La Commission est l'organe exécutif de l'UE et détient le monopole de l'initiative législative, ce qui signifie qu'elle est la seule institution pouvant proposer de nouvelles lois européennes. Elle est la gardienne des traités et veille à l'application du droit de l'UE. Son mandat est de cinq ans et elle est responsable devant le Parlement européen qui peut la contraindre à démissionner par une motion de censure.",questions:[
+{q:"Combien de commissaires composent la Commission européenne ?",opts:["20","25","27","30"],correct:2,explanation:"Le texte indique : 'composée de 27 commissaires, un par État membre'."},
+{q:"Le monopole de l'initiative législative signifie que :",opts:["Tous peuvent proposer des lois","Seule la Commission peut proposer de nouvelles lois","Le Parlement seul propose les lois","Le Conseil propose les lois"],correct:1,explanation:"Le passage explique que la Commission 'est la seule institution pouvant proposer de nouvelles lois européennes'."}]},
+{passage:"Le programme Erasmus+ est le programme de l'UE pour l'éducation, la formation, la jeunesse et le sport. Pour la période 2021-2027, il dispose d'un budget estimé à 26,2 milliards d'euros, soit près du double du programme précédent. Erasmus+ vise à offrir des opportunités de mobilité à plus de 10 millions de personnes, avec un accent particulier sur l'inclusion sociale et les transitions verte et numérique.",questions:[
+{q:"Quel est le budget d'Erasmus+ pour 2021-2027 ?",opts:["15 milliards €","20 milliards €","26,2 milliards €","30 milliards €"],correct:2,explanation:"Le texte indique 'un budget estimé à 26,2 milliards d'euros'."},
+{q:"Erasmus+ vise des opportunités de mobilité pour combien de personnes ?",opts:["5 millions","8 millions","10 millions","15 millions"],correct:2,explanation:"Le passage mentionne 'plus de 10 millions de personnes'."}]},
+{passage:"La politique de cohésion est la principale politique d'investissement de l'UE, avec un budget de 392 milliards d'euros pour 2021-2027, soit environ un tiers du budget total de l'UE. Elle vise à réduire les disparités économiques et sociales entre les régions européennes. Pour la période actuelle, cinq objectifs stratégiques ont été définis : une Europe plus intelligente, plus verte, plus connectée, plus sociale, et plus proche des citoyens.",questions:[
+{q:"Quel est le budget de la politique de cohésion pour 2021-2027 ?",opts:["250 milliards €","320 milliards €","392 milliards €","450 milliards €"],correct:2,explanation:"Le texte indique '392 milliards d'euros pour 2021-2027'."},
+{q:"Combien d'objectifs stratégiques ont été définis ?",opts:["Trois","Quatre","Cinq","Six"],correct:2,explanation:"Le passage mentionne 'cinq objectifs stratégiques'."}]},
+{passage:"Le Conseil de l'UE représente les gouvernements des États membres. Sa composition varie selon les sujets traités. Il existe dix formations différentes. La présidence du Conseil est exercée de manière tournante par chaque État membre pendant une période de six mois. Le Conseil partage le pouvoir législatif avec le Parlement européen et adopte le budget de l'UE conjointement avec celui-ci.",questions:[
+{q:"La présidence du Conseil est exercée pendant combien de temps ?",opts:["3 mois","6 mois","1 an","2 ans"],correct:1,explanation:"Le texte précise : 'une période de six mois'."},
+{q:"Combien de formations différentes compte le Conseil ?",opts:["Cinq","Huit","Dix","Douze"],correct:2,explanation:"Le passage mentionne 'dix formations différentes'."}]}
+];
+
+const EU_KNOWLEDGE=[
+{q:"Combien de pays membres compte l'UE ?",opts:["25","27","28","30"],correct:1,expl:"L'UE compte 27 États membres depuis le Brexit en 2020."},
+{q:"Quelle institution a le monopole de l'initiative législative ?",opts:["Parlement européen","Conseil de l'UE","Commission européenne","Cour de Justice"],correct:2,expl:"Seule la Commission européenne peut proposer de nouvelles lois."},
+{q:"Combien de députés siègent au Parlement européen ?",opts:["650","705","751","800"],correct:1,expl:"Le Parlement compte 705 députés depuis le Brexit."},
+{q:"Où siège la Cour de Justice de l'UE ?",opts:["Bruxelles","Strasbourg","Luxembourg","La Haye"],correct:2,expl:"La Cour de Justice siège à Luxembourg."},
+{q:"Combien de pays utilisent l'euro ?",opts:["17","19","20","27"],correct:2,expl:"20 pays ont adopté l'euro."},
+{q:"Le traité de Lisbonne est entré en vigueur en :",opts:["2007","2008","2009","2010"],correct:2,expl:"Le traité de Lisbonne est entré en vigueur le 1er décembre 2009."},
+{q:"Quel traité a créé l'Union européenne ?",opts:["Traité de Rome","Traité de Maastricht","Traité de Lisbonne","Traité de Paris"],correct:1,expl:"Le traité de Maastricht (1992) a créé l'UE."},
+{q:"Combien de langues officielles compte l'UE ?",opts:["20","22","24","27"],correct:2,expl:"L'UE a 24 langues officielles."},
+{q:"Quelle est la devise de l'UE ?",opts:["Liberté, Égalité, Fraternité","Unie dans la diversité","E pluribus unum","In God We Trust"],correct:1,expl:"La devise est 'Unie dans la diversité'."},
+{q:"Quel pays a quitté l'UE en 2020 ?",opts:["Norvège","Suisse","Royaume-Uni","Islande"],correct:2,expl:"Le Royaume-Uni a quitté l'UE le 31 janvier 2020."}
+];
+
+const DIGITAL_SKILLS=[
+// NIVEAU 1 - DÉBUTANT
+{cat:"Information et données",level:1,q:"Quelle extension de fichier indique un document PDF ?",opts:[".doc",".pdf",".txt",".jpg"],correct:1,expl:"L'extension .pdf identifie les fichiers au format Portable Document Format."},
+{cat:"Information et données",level:1,q:"Vous cherchez des informations fiables sur les politiques de l'UE. Quelle source utiliser ?",opts:["Un blog personnel","Le site europa.eu","Un forum en ligne","Les réseaux sociaux"],correct:1,expl:"Les sites officiels .europa.eu sont les sources les plus fiables."},
+{cat:"Information et données",level:1,q:"Que signifie 'télécharger' un fichier ?",opts:["Envoyer un fichier depuis votre ordinateur vers Internet","Copier un fichier d'Internet vers votre ordinateur","Supprimer un fichier","Renommer un fichier"],correct:1,expl:"Télécharger (download) signifie copier un fichier depuis Internet vers votre appareil."},
+{cat:"Communication et collaboration",level:1,q:"Comment joindre un fichier à un email ?",opts:["Copier-coller le contenu dans l'email","Utiliser le bouton 'Joindre un fichier' ou 'Pièce jointe'","Envoyer le fichier séparément","Imprimer et scanner le fichier"],correct:1,expl:"Le bouton 'Joindre' ou l'icône de trombone permet d'ajouter des fichiers aux emails."},
+{cat:"Communication et collaboration",level:1,q:"Quelle est la fonction du champ 'Cci' (ou 'Bcc') dans un email ?",opts:["Envoyer une copie visible à tous","Envoyer une copie cachée (invisible aux autres destinataires)","Supprimer l'email","Marquer l'email comme important"],correct:1,expl:"Cci (Copie carbone invisible) permet d'envoyer une copie sans que les autres ne voient cette adresse."},
+{cat:"Communication et collaboration",level:1,q:"Lors d'une visioconférence, que devez-vous faire quand vous ne parlez pas ?",opts:["Laisser le micro ouvert","Couper votre microphone","Parler quand même","Quitter la réunion"],correct:1,expl:"Couper le micro évite les bruits de fond et améliore la qualité audio."},
+{cat:"Création de contenu",level:1,q:"Pour sauvegarder votre travail, quelle combinaison de touches utiliser ?",opts:["Ctrl+C","Ctrl+S","Ctrl+V","Ctrl+Z"],correct:1,expl:"Ctrl+S (ou Cmd+S sur Mac) est le raccourci universel pour sauvegarder."},
+{cat:"Création de contenu",level:1,q:"Comment nommer un fichier professionnel de manière claire ?",opts:["Sans titre.docx","Rapport_Budget_2026_v1.docx","aaaa.docx","Document1.docx"],correct:1,expl:"Un nom descriptif avec date et version facilite l'organisation."},
+{cat:"Sécurité",level:1,q:"Qu'est-ce qu'un mot de passe fort ?",opts:["Votre prénom","Une combinaison de lettres, chiffres et symboles","123456","password"],correct:1,expl:"Un mot de passe fort combine majuscules, minuscules, chiffres et symboles."},
+{cat:"Sécurité",level:1,q:"Vous recevez un email suspect avec un lien. Que faire ?",opts:["Cliquer immédiatement","Ne pas cliquer et vérifier l'expéditeur","Répondre avec vos informations","Transférer à tous vos contacts"],correct:1,expl:"Ne jamais cliquer sur les liens suspects. Vérifier toujours l'authenticité."},
+{cat:"Résolution de problèmes",level:1,q:"Votre ordinateur ne répond plus. Première action ?",opts:["Le jeter par la fenêtre","Essayer Ctrl+Alt+Suppr pour ouvrir le gestionnaire de tâches","Acheter un nouvel ordinateur","Appeler immédiatement le support"],correct:1,expl:"Ctrl+Alt+Suppr permet d'accéder au gestionnaire de tâches pour fermer les programmes bloqués."},
+// NIVEAU 2 - INTERMÉDIAIRE
+{cat:"Information et données",level:2,q:"Comment vérifier la fiabilité d'une information en ligne ?",opts:["Vérifier le nombre de likes","Croiser avec plusieurs sources fiables et vérifier la date","Lire uniquement le titre","Partager immédiatement"],correct:1,expl:"La vérification croisée avec sources fiables et la vérification de la date sont essentielles."},
+{cat:"Information et données",level:2,q:"Quel format est le MEILLEUR pour archiver des documents officiels à long terme ?",opts:["DOCX","PDF/A","TXT","JPG"],correct:1,expl:"PDF/A est spécialement conçu pour l'archivage à long terme."},
+{cat:"Information et données",level:2,q:"Qu'est-ce que les métadonnées d'un fichier ?",opts:["Le contenu principal du fichier","Les informations sur le fichier (auteur, date, taille)","Les erreurs du fichier","Les images du fichier"],correct:1,expl:"Les métadonnées sont les données qui décrivent le fichier lui-même."},
+{cat:"Information et données",level:2,q:"Dans une recherche Google, que fait l'opérateur 'site:' ?",opts:["Cherche des sites web","Limite la recherche à un site web spécifique","Exclut un site","Trouve des sites similaires"],correct:1,expl:"L'opérateur 'site:' permet de rechercher uniquement dans un domaine spécifique (ex: site:europa.eu)."},
+{cat:"Communication et collaboration",level:2,q:"Quel outil est le PLUS approprié pour collaborer en temps réel sur un document ?",opts:["Envoyer le fichier par email","Google Docs / Office 365 en ligne","Clé USB","Fax"],correct:1,expl:"Les outils collaboratifs en ligne permettent l'édition simultanée."},
+{cat:"Communication et collaboration",level:2,q:"Qu'est-ce que la 'netiquette' ?",opts:["Un type de réseau informatique","Les règles de politesse et de comportement en ligne","Un logiciel de sécurité","Un format de fichier"],correct:1,expl:"La netiquette désigne l'ensemble des règles de savoir-vivre sur Internet."},
+{cat:"Communication et collaboration",level:2,q:"Pourquoi utiliser le chiffrement de bout en bout dans les messageries ?",opts:["Pour accélérer l'envoi","Pour garantir que seuls l'expéditeur et le destinataire peuvent lire les messages","Pour économiser de l'espace","Pour changer la couleur des messages"],correct:1,expl:"Le chiffrement de bout en bout garantit que personne d'autre ne peut intercepter vos messages."},
+{cat:"Création de contenu",level:2,q:"Pour rendre une présentation accessible, que devez-vous faire ?",opts:["Utiliser uniquement des images","Ajouter du texte alternatif aux images et des sous-titres","Utiliser du texte très petit","Ignorer les contrastes de couleur"],correct:1,expl:"L'accessibilité nécessite du texte alternatif, des sous-titres et un bon contraste."},
+{cat:"Création de contenu",level:2,q:"Qu'est-ce qu'une licence Creative Commons ?",opts:["Un logiciel de création","Un système de licences permettant le partage d'œuvres avec certaines conditions","Un format de fichier","Un réseau social"],correct:1,expl:"Creative Commons propose des licences flexibles pour partager légalement des œuvres créatives."},
+{cat:"Création de contenu",level:2,q:"Pourquoi utiliser un contrôle de version (comme Git) ?",opts:["Pour supprimer les fichiers","Pour suivre l'historique des modifications et revenir à des versions antérieures","Pour accélérer l'ordinateur","Pour chiffrer les fichiers"],correct:1,expl:"Le contrôle de version permet de gérer l'historique et revenir à des versions précédentes."},
+{cat:"Sécurité",level:2,q:"Qu'est-ce que l'authentification à deux facteurs (2FA) ?",opts:["Deux mots de passe","Deux preuves d'identité (ex: mot de passe + code SMS)","Se connecter deux fois","Deux comptes utilisateurs"],correct:1,expl:"Le 2FA ajoute une couche de sécurité en demandant deux formes d'identification."},
+{cat:"Sécurité",level:2,q:"Qu'est-ce qu'un VPN ?",opts:["Un virus informatique","Un réseau privé virtuel qui chiffre votre connexion Internet","Un type de mot de passe","Un format de fichier"],correct:1,expl:"Un VPN (Virtual Private Network) chiffre votre connexion et masque votre adresse IP."},
+{cat:"Sécurité",level:2,q:"Pourquoi mettre à jour régulièrement vos logiciels ?",opts:["Pour de nouvelles fonctionnalités uniquement","Pour corriger les failles de sécurité et bugs","Ce n'est pas nécessaire","Uniquement pour l'esthétique"],correct:1,expl:"Les mises à jour corrigent des failles de sécurité critiques."},
+{cat:"Résolution de problèmes",level:2,q:"Vous ne pouvez pas ouvrir un fichier .xlsx. Que faire EN PREMIER ?",opts:["Supprimer le fichier","Vérifier si vous avez Excel ou un tableur compatible","Renommer le fichier","Redémarrer l'ordinateur"],correct:1,expl:"Les fichiers .xlsx nécessitent Excel ou un tableur compatible."},
+{cat:"Résolution de problèmes",level:2,q:"Qu'est-ce qu'un pare-feu (firewall) ?",opts:["Un logiciel de création","Un système de sécurité qui filtre le trafic réseau","Un type de virus","Un format de fichier"],correct:1,expl:"Un pare-feu surveille et contrôle le trafic réseau pour bloquer les menaces."},
+{cat:"Résolution de problèmes",level:2,q:"Quelle est la différence entre logiciel et matériel (hardware) ?",opts:["Il n'y a pas de différence","Le logiciel est immatériel (programmes), le matériel est physique","Le logiciel est plus cher","Le matériel est gratuit"],correct:1,expl:"Le logiciel (software) désigne les programmes, le matériel (hardware) les composants physiques."},
+// NIVEAU 3 - AVANCÉ
+{cat:"Information et données",level:3,q:"Qu'est-ce que le RGPD ?",opts:["Un logiciel de protection","Un règlement européen sur la protection des données personnelles","Un format de fichier","Un type de virus"],correct:1,expl:"Le RGPD encadre le traitement et la circulation des données personnelles en Europe."},
+{cat:"Information et données",level:3,q:"Qu'est-ce que le 'Big Data' ?",opts:["Des fichiers de grande taille","L'analyse de volumes massifs de données structurées et non structurées","Un logiciel de compression","Un type de stockage"],correct:1,expl:"Le Big Data désigne les ensembles de données trop volumineux pour les outils classiques."},
+{cat:"Information et données",level:3,q:"Qu'est-ce qu'une API ?",opts:["Un type de virus","Une interface permettant à des applications de communiquer entre elles","Un format de document","Un réseau social"],correct:1,expl:"Une API permet à des logiciels différents d'échanger des données et fonctionnalités."},
+{cat:"Communication et collaboration",level:3,q:"Qu'est-ce que le 'phishing' (hameçonnage) ?",opts:["Un jeu en ligne","Une technique frauduleuse pour voler des informations personnelles","Un type de sauvegarde","Un réseau social"],correct:1,expl:"Le phishing trompe les utilisateurs pour obtenir leurs données via emails ou sites frauduleux."},
+{cat:"Communication et collaboration",level:3,q:"Qu'est-ce que la signature numérique ?",opts:["Une image de votre signature","Un mécanisme cryptographique garantissant authenticité et intégrité","Un type de mot de passe","Un format d'image"],correct:1,expl:"La signature numérique utilise la cryptographie pour authentifier l'auteur et garantir l'intégrité."},
+{cat:"Création de contenu",level:3,q:"Qu'est-ce que le 'responsive design' ?",opts:["Un design coloré","Une conception web qui s'adapte à différentes tailles d'écran","Un logiciel de design","Un type de police"],correct:1,expl:"Le responsive design permet aux sites de s'adapter aux smartphones, tablettes et ordinateurs."},
+{cat:"Création de contenu",level:3,q:"Qu'est-ce que l'accessibilité numérique (WCAG) ?",opts:["La vitesse d'Internet","Les normes pour rendre le contenu web accessible aux personnes handicapées","Un type de logiciel","Un format de fichier"],correct:1,expl:"Les WCAG définissent les standards d'accessibilité web."},
+{cat:"Sécurité",level:3,q:"Qu'est-ce qu'un ransomware ?",opts:["Un logiciel gratuit","Un malware qui chiffre vos données et demande une rançon","Un antivirus","Un système d'exploitation"],correct:1,expl:"Un ransomware chiffre vos fichiers et exige une rançon pour les déchiffrer."},
+{cat:"Sécurité",level:3,q:"Qu'est-ce que le chiffrement de données ?",opts:["Compresser les fichiers","Transformer les données en code illisible sans clé de déchiffrement","Sauvegarder les données","Supprimer les données"],correct:1,expl:"Le chiffrement transforme les données en format illisible, protégeant contre l'accès non autorisé."},
+{cat:"Résolution de problèmes",level:3,q:"Qu'est-ce que le cloud computing ?",opts:["Stocker sur une clé USB","L'utilisation de serveurs distants via Internet pour stocker et traiter des données","Un type de météo","Un logiciel de bureau"],correct:1,expl:"Le cloud computing permet d'accéder à des ressources informatiques via Internet."},
+{cat:"Résolution de problèmes",level:3,q:"Qu'est-ce que l'intelligence artificielle (IA) ?",opts:["Un logiciel de jeu","Des systèmes capables de réaliser des tâches nécessitant l'intelligence humaine","Un réseau social","Un format de fichier"],correct:1,expl:"L'IA désigne les systèmes capables d'apprentissage, de raisonnement et de prise de décision."},
+// NIVEAU 4 - EXPERT
+{cat:"Information et données",level:4,q:"Qu'est-ce que le 'machine learning' ?",opts:["Apprendre à utiliser une machine","Un sous-domaine de l'IA où les algorithmes apprennent à partir de données","Un type de matériel informatique","Un langage de programmation"],correct:1,expl:"Le machine learning permet aux systèmes d'apprendre automatiquement à partir de l'expérience."},
+{cat:"Information et données",level:4,q:"Qu'est-ce que la blockchain ?",opts:["Un type de chaîne physique","Une technologie de stockage distribué et sécurisé de données en blocs liés","Un réseau social","Un antivirus"],correct:1,expl:"La blockchain est un registre distribué où les données sont stockées dans des blocs cryptographiquement liés."},
+{cat:"Information et données",level:4,q:"Qu'est-ce que l'Open Data ?",opts:["Des données privées","Des données publiquement accessibles et réutilisables sans restriction","Des données chiffrées","Des données supprimées"],correct:1,expl:"L'Open Data désigne les données publiques librement accessibles et réutilisables par tous."},
+{cat:"Communication et collaboration",level:4,q:"Qu'est-ce que le protocole HTTPS ?",opts:["Un format d'image","Un protocole de communication web sécurisé par chiffrement SSL/TLS","Un logiciel de navigation","Un type de virus"],correct:1,expl:"HTTPS chiffre les communications entre le navigateur et le serveur web."},
+{cat:"Communication et collaboration",level:4,q:"Qu'est-ce que l'authentification biométrique ?",opts:["Un mot de passe normal","L'utilisation de caractéristiques physiques (empreinte, visage) pour l'identification","Un code PIN","Un email de confirmation"],correct:1,expl:"L'authentification biométrique utilise des traits physiques uniques pour identifier les utilisateurs."},
+{cat:"Création de contenu",level:4,q:"Qu'est-ce que le SEO (Search Engine Optimization) ?",opts:["Un logiciel de création","L'optimisation de contenu web pour améliorer le classement dans les moteurs de recherche","Un réseau social","Un format de fichier"],correct:1,expl:"Le SEO consiste à optimiser un site web pour qu'il apparaisse en meilleure position dans les résultats."},
+{cat:"Création de contenu",level:4,q:"Qu'est-ce que le format JSON ?",opts:["Un format d'image","Un format léger d'échange de données structurées","Un logiciel de traitement de texte","Un réseau social"],correct:1,expl:"JSON est un format texte pour représenter des données structurées, largement utilisé dans les API."},
+{cat:"Sécurité",level:4,q:"Qu'est-ce qu'une attaque DDoS ?",opts:["Un antivirus","Une attaque visant à saturer un serveur pour le rendre inaccessible","Un type de sauvegarde","Un format de fichier"],correct:1,expl:"Une attaque DDoS submerge un serveur de requêtes pour le rendre indisponible."},
+{cat:"Sécurité",level:4,q:"Qu'est-ce que le principe 'zero trust' en cybersécurité ?",opts:["Ne faire confiance à personne","Un modèle où aucun utilisateur ni appareil n'est automatiquement fiable","Désactiver tous les mots de passe","Bloquer tout accès Internet"],correct:1,expl:"Le modèle 'zero trust' vérifie toutes les connexions, aucun utilisateur n'est fiable par défaut."},
+{cat:"Résolution de problèmes",level:4,q:"Qu'est-ce que l'IoT (Internet of Things) ?",opts:["Un type de câble","L'interconnexion d'objets physiques via Internet","Un logiciel","Un réseau social"],correct:1,expl:"L'IoT désigne les objets physiques connectés à Internet pour échanger des données."},
+{cat:"Résolution de problèmes",level:4,q:"Qu'est-ce que le 'green IT' ?",opts:["Des ordinateurs verts","L'utilisation responsable et durable des technologies de l'information","Un logiciel de jardinage","Un format de fichier écologique"],correct:1,expl:"Le green IT vise à réduire l'empreinte écologique des technologies."}
+];
+
+// ============================================================
+// GENERATORS
+// ============================================================
+function genNumerical(){
+    const types=['percentage','ratio','growth','average','budget'];
+    const t=types[Math.floor(Math.random()*types.length)];
+    if(t==='percentage'){const total=[500,1000,1500,2000,2500,3000,5000][Math.floor(Math.random()*7)],pct=[15,20,25,30,35,40,45][Math.floor(Math.random()*7)],ans=total*pct/100;return{question:`Un budget total est de ${total} millions €.\nQuelle est la part correspondant à ${pct}% ?`,options:[`${ans-Math.round(total*.05)} millions €`,`${ans} millions €`,`${ans+Math.round(total*.05)} millions €`,`${total*(pct+10)/100} millions €`],correct:1,explanation:`Calcul : ${total} × ${pct}% = ${ans} millions €`};}
+    if(t==='ratio'){const a=Math.floor(Math.random()*50)+10,b=Math.floor(Math.random()*50)+10,tot=a+b,r=Math.round(a/tot*100);return{question:`Département A : ${a} employés\nDépartement B : ${b} employés\nQuel % du total travaille dans le département A ?`,options:[`${r-5}%`,`${r}%`,`${r+5}%`,`${r+10}%`],correct:1,explanation:`Calcul : ${a}/${tot} × 100 ≈ ${r}%`};}
+    if(t==='growth'){const base=[100,200,500,800,1000][Math.floor(Math.random()*5)],rate=[5,10,15,20,25][Math.floor(Math.random()*5)],res=Math.round(base*(1+rate/100));return{question:`Un budget de ${base} millions € augmente de ${rate}%.\nNouveau budget ?`,options:[`${res-20} millions €`,`${res} millions €`,`${res+20} millions €`,`${base+rate} millions €`],correct:1,explanation:`Calcul : ${base} × ${(1+rate/100).toFixed(2)} = ${res} millions €`};}
+    if(t==='average'){const v=Array.from({length:5},()=>Math.floor(Math.random()*50)+10),s=v.reduce((a,b)=>a+b,0),avg=Math.round(s/5);return{question:`Scores des 5 pays : ${v.join(', ')}\nMoyenne ?`,options:[`${avg-3}`,`${avg}`,`${avg+3}`,`${avg+6}`],correct:1,explanation:`Calcul : (${v.join('+')})/5 = ${s}/5 = ${avg}`};}
+    const items=[{n:'Agriculture',v:Math.floor(Math.random()*50)+30},{n:'Cohésion',v:Math.floor(Math.random()*40)+20},{n:'Recherche',v:Math.floor(Math.random()*20)+10},{n:'Défense',v:Math.floor(Math.random()*15)+5}];const bt=items.reduce((a,b)=>a+b.v,0);return{question:`Budget UE (milliards €) :\n${items.map(i=>'• '+i.n+' : '+i.v).join('\n')}\nBudget total ?`,options:[`${bt-15} milliards €`,`${bt} milliards €`,`${bt+15} milliards €`,`${bt+30} milliards €`],correct:1,explanation:`Calcul : ${items.map(i=>i.v).join('+')} = ${bt} milliards €`};
+}
+function genAbstract(){
+    const types=['arithmetic','geometric','fibonacci'];const t=types[Math.floor(Math.random()*types.length)];
+    if(t==='arithmetic'){const s=Math.floor(Math.random()*20)+1,d=Math.floor(Math.random()*10)+2,seq=Array.from({length:5},(_,i)=>s+i*d),n=s+5*d;return{question:`Suite arithmétique : ${seq.join(', ')}, ?\nQuel nombre vient ensuite ?`,options:[`${n-d}`,`${n}`,`${n+d}`,`${n+2*d}`],correct:1,explanation:`Suite avec différence de ${d}.\n${seq[4]} + ${d} = ${n}`};}
+    if(t==='geometric'){const f=Math.floor(Math.random()*5)+2,r=Math.floor(Math.random()*3)+2,seq=[f];for(let i=1;i<4;i++)seq.push(seq[i-1]*r);const n=seq[3]*r;return{question:`Suite géométrique : ${seq.join(', ')}, ?\nQuel nombre suit ?`,options:[`${n/r}`,`${n}`,`${n*r}`,`${n*2}`],correct:1,explanation:`Suite avec raison ${r}.\n${seq[3]} × ${r} = ${n}`};}
+    const f1=Math.floor(Math.random()*5)+1,f2=Math.floor(Math.random()*5)+1,fib=[f1,f2];for(let i=2;i<5;i++)fib.push(fib[i-1]+fib[i-2]);const n=fib[4]+fib[3];return{question:`Suite de Fibonacci : ${fib.join(', ')}, ?\nQuel nombre complète la suite ?`,options:[`${n-5}`,`${n}`,`${n+5}`,`${n+10}`],correct:1,explanation:`Chaque nombre = somme des 2 précédents.\n${fib[3]} + ${fib[4]} = ${n}`};
+}
+
+// ============================================================
+// STATE
+// ============================================================
+const TEST_TYPES=[
+    {id:'verbal',name:'Raisonnement Verbal',emoji:'📘',colorClass:'green',time:'~2 min/Q',weight:'35% du score'},
+    {id:'numerical',name:'Raisonnement Numérique',emoji:'🔢',colorClass:'blue',time:'~1.5 min/Q',weight:'Éliminatoire'},
+    {id:'abstract',name:'Raisonnement Abstrait',emoji:'🔷',colorClass:'purple',time:'~1 min/Q',weight:'Éliminatoire'},
+    {id:'euknowledge',name:'Connaissances UE',emoji:'🇪🇺',colorClass:'amber',time:'~45 sec/Q',weight:'25% du score'},
+    {id:'digitalskills',name:'Compétences Numériques',emoji:'💻',colorClass:'indigo',time:'~45 sec/Q',weight:'25% du score'}
+];
+
+let stats=JSON.parse(localStorage.getItem('epsoStats2026v2')||'null')||{
+    verbal:{totalQuestions:0,correctAnswers:0,sessions:0,level:1},
+    numerical:{totalQuestions:0,correctAnswers:0,sessions:0,level:1},
+    abstract:{totalQuestions:0,correctAnswers:0,sessions:0,level:1},
+    euknowledge:{totalQuestions:0,correctAnswers:0,sessions:0,level:1},
+    digitalskills:{totalQuestions:0,correctAnswers:0,sessions:0,level:1},
+    dailyStudyTime:{},totalStudyTime:0,startDate:new Date().toISOString()
+};
+
+let ct={type:'',mode:'',questions:[],index:0,answers:{},timer:0,interval:null};
+let globalTimer=0,globalInterval=null;
+
+function saveStats(){localStorage.setItem('epsoStats2026v2',JSON.stringify(stats));updateUI();}
+function today(){return new Date().toISOString().split('T')[0];}
+function getTodayStudy(){return stats.dailyStudyTime[today()]||0;}
+function formatTime(s){return Math.floor(s/60)+':'+(s%60).toString().padStart(2,'0');}
+function formatTimeH(s){const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;return h>0?h+'h '+m+'min':m+'min '+sec+'s';}
+
+// ============================================================
+// UI
+// ============================================================
+function updateUI(){
+    // Header badges
+    const daysUntil=Math.ceil((new Date('2026-08-01')-new Date())/864e5);
+    const daysStudy=Math.max(0,Math.ceil((new Date()-new Date(stats.startDate))/864e5));
+    document.getElementById('badge-days').textContent='📅 '+daysUntil+' jours avant l\'examen (1er août 2026)';
+    document.getElementById('badge-study').textContent='🔥 '+daysStudy+' jours d\'étude accomplis';
+
+    // Study timer
+    const todaySec=getTodayStudy();
+    const goal=5*3600;
+    const pct=Math.min(todaySec/goal*100,100);
+    document.getElementById('st-time-display').textContent=formatTimeH(todaySec);
+    document.getElementById('st-pct-display').textContent=Math.round(pct)+'% de l\'objectif';
+    document.getElementById('st-bar-fill').style.width=pct+'%';
+    const lbl=document.getElementById('st-bar-label');
+    lbl.textContent=pct>10?formatTimeH(todaySec):'';
+    document.getElementById('st-congrats').style.display=todaySec>=goal?'block':'none';
+
+    // Progress cards
+    const pg=document.getElementById('progress-grid');
+    pg.innerHTML=TEST_TYPES.map(t=>{
+        const s=stats[t.id],pc=s.totalQuestions>0?Math.round(s.correctAnswers/s.totalQuestions*100):0;
+        return `<div class="progress-card pc-${t.colorClass}">
+            <span class="level-badge">Niveau ${s.level}</span>
+            <div class="label">${t.name.split(' ').slice(1).join(' ')||t.name}</div>
+            <div class="pct">${pc}%</div>
+            <div class="detail">${s.correctAnswers}/${s.totalQuestions} • ${s.sessions} sessions</div>
+            <div class="detail">${t.weight}</div>
+        </div>`;
+    }).join('');
+
+    // Test cards
+    const tg=document.getElementById('tests-grid');
+    tg.innerHTML=TEST_TYPES.map(t=>{
+        const cc=t.colorClass[0];
+        return `<div class="test-card tc-${t.colorClass}">
+            <div class="test-card-header"><h3>${t.emoji} ${t.name}</h3><div class="meta">${t.time} par question • ${t.weight}</div></div>
+            <div class="test-card-body">
+                <div class="btn-grid">
+                    <button class="btn-q light" onclick="startTest('${t.id}',10,'practice')">▶ 10 Questions</button>
+                    <button class="btn-q light" onclick="startTest('${t.id}',20,'practice')">▶ 20 Questions</button>
+                    <button class="btn-q colored ${cc}" onclick="startTest('${t.id}',50,'practice')">🔥 50 Questions</button>
+                    <button class="btn-q colored ${cc}" onclick="startTest('${t.id}',100,'exam')">⏱ Marathon 100</button>
+                </div>
+                <div class="test-card-footer">Pratique : corrections immédiates • Examen : résultats à la fin</div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+id).classList.add('active');}
+function openModal(){document.getElementById('modal-structure').classList.add('open');}
+function closeModal(){document.getElementById('modal-structure').classList.remove('open');}
+
+// ============================================================
+// TEST LOGIC
+// ============================================================
+function genQuestions(type,count){
+    let qs=[];
+    if(type==='verbal'){for(let i=0;i<count;i++){const p=VERBAL_PASSAGES[i%VERBAL_PASSAGES.length],q=p.questions[Math.floor(Math.random()*p.questions.length)];qs.push({id:'vr-'+i,passage:p.passage,question:q.q,options:q.opts,correct:q.correct,explanation:q.explanation});}}
+    else if(type==='numerical'){for(let i=0;i<count;i++){qs.push({id:'nr-'+i,...genNumerical()});}}
+    else if(type==='abstract'){for(let i=0;i<count;i++){qs.push({id:'ar-'+i,...genAbstract()});}}
+    else if(type==='euknowledge'){const sh=[...EU_KNOWLEDGE].sort(()=>Math.random()-.5);for(let i=0;i<count;i++){const q=sh[i%sh.length];qs.push({id:'eu-'+i,question:q.q,options:q.opts,correct:q.correct,explanation:q.expl});}}
+    else if(type==='digitalskills'){const sh=[...DIGITAL_SKILLS].sort(()=>Math.random()-.5);for(let i=0;i<count;i++){const q=sh[i%sh.length];qs.push({id:'ds-'+i,category:q.cat,level:q.level,question:q.q,options:q.opts,correct:q.correct,explanation:q.expl});}}
+    return qs;
+}
+
+function startTest(type,count,mode){
+    ct={type,mode,questions:genQuestions(type,count),index:0,answers:{},timer:0,interval:null};
+    ct.interval=setInterval(()=>{ct.timer++;const el=document.getElementById('timer-display');if(el)el.textContent=formatTime(ct.timer);},1000);
+    // Start global timer
+    if(!globalInterval){
+        globalTimer=getTodayStudy();
+        globalInterval=setInterval(()=>{
+            globalTimer++;
+            stats.dailyStudyTime[today()]=globalTimer;
+            if(globalTimer%30===0)saveStats(); // save every 30s
+        },1000);
+    }
+    showPage('test');
+    renderQ();
+}
+
+function renderQ(){
+    const q=ct.questions[ct.index],prog=((ct.index+1)/ct.questions.length)*100,ans=ct.answers[q.id]!==undefined;
+    let h=`<div class="test-top"><div><h2>Question ${ct.index+1} / ${ct.questions.length}</h2><span class="mode-tag">${ct.mode==='practice'?'🎓 Mode Pratique':'⏱ Mode Examen'}</span></div><div class="timer-display">🕐 <span id="timer-display">${formatTime(ct.timer)}</span></div></div>
+    <div class="progress-bar"><div class="progress-bar-fill" style="width:${prog}%"></div></div><div class="question-card">`;
+    if(q.passage)h+=`<div class="passage-box">${q.passage}</div>`;
+    if(q.category)h+=`<span class="category-tag">${q.category}${q.level?' • Niveau '+q.level:''}</span>`;
+    h+=`<div class="question-text">${q.question}</div><div>`;
+    q.options.forEach((opt,idx)=>{
+        let cls='option',dot='',showC=ct.mode==='practice'&&ans;
+        if(showC){cls+=' disabled';if(idx===q.correct)cls+=' correct';else if(ct.answers[q.id]===idx)cls+=' incorrect';if(idx===q.correct)dot='✓';else if(ct.answers[q.id]===idx)dot='✕';}
+        else if(ct.answers[q.id]===idx)cls+=' selected';
+        h+=`<div class="${cls}" onclick="selectAns(${idx})"><div class="dot">${dot}</div><span>${opt}</span></div>`;
+    });
+    h+='</div>';
+    if(ct.mode==='practice'&&ans){const ok=ct.answers[q.id]===q.correct;h+=`<div class="explanation-box ${ok?'success':'fail'}"><h4>${ok?'✅ Correct !':'❌ Incorrect'}</h4><div class="correct-answer"><strong>Bonne réponse :</strong> ${q.options[q.correct]}</div><div class="reasoning">${q.explanation}</div></div>`;}
+    h+=`</div><div class="test-actions"><button class="btn btn-ghost" onclick="quitTest()">🏠 Quitter</button><button class="btn btn-primary" id="btn-next" ${!ans&&ct.mode==='practice'?'disabled':''} onclick="nextQ()">${ct.index<ct.questions.length-1?'Suivant →':'Terminer ✓'}</button></div>`;
+    document.getElementById('test-question-area').innerHTML=h;
+    document.getElementById('test-question-area').style.display='block';
+    document.getElementById('test-results-area').style.display='none';
+}
+
+function selectAns(idx){
+    const q=ct.questions[ct.index];
+    if(ct.answers[q.id]!==undefined&&ct.mode==='practice')return;
+    ct.answers[q.id]=idx;
+    if(ct.mode==='practice')renderQ();
+    else{document.querySelectorAll('.option').forEach((el,i)=>{el.classList.remove('selected');if(i===idx)el.classList.add('selected');});document.getElementById('btn-next').disabled=false;}
+}
+
+function nextQ(){
+    const q=ct.questions[ct.index];
+    if(ct.answers[q.id]===undefined&&ct.mode==='practice')return;
+    if(ct.index<ct.questions.length-1){ct.index++;renderQ();}else finishTest();
+}
+
+function finishTest(){
+    clearInterval(ct.interval);
+    let correct=0;ct.questions.forEach(q=>{if(ct.answers[q.id]===q.correct)correct++;});
+    const total=ct.questions.length,pct=Math.round(correct/total*100);
+    const s=stats[ct.type];s.totalQuestions+=total;s.correctAnswers+=correct;s.sessions++;
+    if(s.totalQuestions>=200&&s.correctAnswers/s.totalQuestions>=.8)s.level=4;
+    else if(s.totalQuestions>=150&&s.correctAnswers/s.totalQuestions>=.7)s.level=3;
+    else if(s.totalQuestions>=50&&s.correctAnswers/s.totalQuestions>=.6)s.level=2;
+    stats.dailyStudyTime[today()]=globalTimer;
+    saveStats();
+    document.getElementById('test-question-area').style.display='none';
+    const ra=document.getElementById('test-results-area');ra.style.display='block';
+    ra.innerHTML=`<div class="question-card">
+        <div class="results-header"><div class="emoji">${pct>=70?'🏆':pct>=50?'👍':'📈'}</div><h2>${pct>=70?'Excellent !':pct>=50?'Bien joué !':'Continuez vos efforts !'}</h2><div class="score">Score : ${correct}/${total} (${pct}%)</div></div>
+        <div class="results-grid">
+            <div class="result-stat" style="background:var(--blue-lt)"><div class="stat-value" style="color:var(--blue)">${correct}/${total}</div><div class="stat-label">Bonnes réponses</div></div>
+            <div class="result-stat" style="background:var(--green-lt)"><div class="stat-value" style="color:var(--green-dk)">${pct}%</div><div class="stat-label">Précision</div></div>
+            <div class="result-stat" style="background:var(--purple-lt)"><div class="stat-value" style="color:var(--purple)">${formatTime(ct.timer)}</div><div class="stat-label">Temps total</div></div>
+        </div>
+        <div class="results-actions"><button class="btn btn-ghost" onclick="quitTest()">🏠 Accueil</button><button class="btn btn-primary" onclick="startTest('${ct.type}',${total},'${ct.mode}')">🔄 Nouvelle session</button></div>
+    </div>`;
+}
+
+function quitTest(){
+    clearInterval(ct.interval);
+    stats.dailyStudyTime[today()]=globalTimer;
+    saveStats();
+    showPage('home');
+}
+
+// Init
+updateUI();
+
+// Register Service Worker for offline + PWA
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').then(() => console.log('SW registered')).catch(e => console.log('SW error', e));
+}
+
+// Show install banner on iOS Safari (not standalone)
+(function() {
+    const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+    const dismissed = localStorage.getItem('ib-dismissed');
+    if (isIOS && !isStandalone && !dismissed) {
+        document.getElementById('install-banner').style.display = 'flex';
+    }
+})();
+</script>
+</body>
+</html>
